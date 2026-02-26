@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-export default function StaggerReveal({ children, delay = 0, staggerChildren = 0.1, className = "" }) {
+export default function StaggerReveal({ children, delay = 0, staggerChildren = 0.08, className = "", direction = "up" }) {
     const containerVariants = {
         hidden: { opacity: 0 },
         visible: {
@@ -13,14 +13,27 @@ export default function StaggerReveal({ children, delay = 0, staggerChildren = 0
         }
     };
 
+    const getItemInitial = () => {
+        switch (direction) {
+            case "up": return { opacity: 0, y: 20 };
+            case "down": return { opacity: 0, y: -20 };
+            case "left": return { opacity: 0, x: 20 };
+            case "right": return { opacity: 0, x: -20 };
+            case "scale": return { opacity: 0, scale: 0.9 };
+            default: return { opacity: 0, y: 20 };
+        }
+    };
+
     const itemVariants = {
-        hidden: { opacity: 0, y: 20 },
+        hidden: getItemInitial(),
         visible: {
             opacity: 1,
             y: 0,
+            x: 0,
+            scale: 1,
             transition: {
-                duration: 0.6,
-                ease: [0.215, 0.61, 0.355, 1] // easeOutCubic
+                duration: 0.5,
+                ease: [0.16, 1, 0.3, 1]
             }
         }
     };

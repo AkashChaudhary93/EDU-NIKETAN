@@ -26,7 +26,7 @@ const tabs = [
 const content = {
     admin: {
         title: "Real-time Institutional Oversight",
-        desc: "Monitor exam concurrency, server load, and malpractice alerts across thousands of centers instantly.",
+        desc: "EduNiketan's central command interface to monitor exam concurrency and malpractice alerts across thousands of centers instantly.",
         stats: [
             { label: "Active Sessions", value: "12,405" },
             { label: "Server Load", value: "24%" },
@@ -68,7 +68,7 @@ const content = {
     },
     student: {
         title: "Distraction-Free Assessment",
-        desc: "A locked-down browser environment aimed at maximizing focus and preventing unauthorized resource access.",
+        desc: "EduNiketan's proprietary locked-down environment aimed at maximizing focus and preventing unauthorized resource access.",
         stats: [
             { label: "Questions Attempted", value: "45/60" },
             { label: "Time Remaining", value: "00:45:10" },
@@ -98,7 +98,7 @@ const content = {
     },
     proctor: {
         title: "AI-Powered Proctoring",
-        desc: "Automated gaze tracking, object detection, and noise analysis alerts in real-time.",
+        desc: "EduNiketan's automated gaze tracking, object detection, and noise analysis alerts delivered in real-time.",
         stats: [
             { label: "Confidence Score", value: "98%" },
             { label: "Active Alerts", value: "0" },
@@ -131,7 +131,7 @@ export default function PlatformTour() {
         <div className="w-full max-w-[1280px] mx-auto px-6 py-24">
             <div className="text-center mb-16">
                 <h2 className="text-3xl md:text-5xl font-black text-[#0a1a2f] mb-6 uppercase tracking-tight">
-                    Platform Tour
+                    Infrastructure Tour
                 </h2>
                 <div className="flex flex-wrap justify-center gap-2">
                     {tabs.map((tab) => (

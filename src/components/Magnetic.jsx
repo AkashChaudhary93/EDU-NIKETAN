@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 
-export default function Magnetic({ children }) {
+export default function Magnetic({ children, strength = 0.15 }) {
     const ref = useRef(null);
 
     // Performance: Use motion values instead of state to avoid React re-renders on every mouse move
@@ -20,8 +20,8 @@ export default function Magnetic({ children }) {
         const middleX = clientX - (left + width / 2);
         const middleY = clientY - (top + height / 2);
 
-        mouseX.set(middleX * 0.15);
-        mouseY.set(middleY * 0.15);
+        mouseX.set(middleX * strength);
+        mouseY.set(middleY * strength);
     }
 
     const reset = () => {

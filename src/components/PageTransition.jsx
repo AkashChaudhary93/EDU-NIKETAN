@@ -18,7 +18,7 @@ const pageVariants = {
 
 const pageTransition = {
     duration: 0.3, // Faster, snappy feel
-    ease: "easeOut"
+    ease: [0.16, 1, 0.3, 1] // Apple-like smooth ease
 };
 
 export default function PageTransition({ children }) {

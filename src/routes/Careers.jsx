@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import Footer from "../components/footer";
 
+
 // SAFE MODE: Replaced heavy JS physics with performant CSS transitions for stability
 const MagneticButton = ({ children, className }) => {
     return (
@@ -250,6 +251,6 @@ export default function Careers() {
             </section >
 
             <Footer />
-        </div >
+        </div>
     );
 }

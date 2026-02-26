@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import Lenis from 'lenis';
-import ScrollProgress from './components/ScrollProgress';
 import NavBar from './components/navBar'
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
@@ -10,11 +9,13 @@ import Home from './routes/Home';
 import About from './routes/About';
 import Products from './routes/Products';
 import Solution from './routes/Solution';
-import Resources from './routes/Resources';
 import Contact from './routes/Contact';
 import Careers from './routes/Careers'
 import ShowArrpw from './components/arrowButton'
 import ScrollToTop from './components/ScrollToTop';
+import CustomCursor from './components/CustomCursor';
+import BackToTop from './components/BackToTop';
+import SmoothScroll from './components/SmoothScroll';
 
 function App() {
   const location = useLocation();
@@ -47,9 +48,11 @@ function App() {
         <div className="absolute inset-0 bg-noise opacity-10" />
       </div> */}
 
+      <CustomCursor />
       <Preloader />
       {/* <CommandPalette /> */}
-      {/* <ScrollProgress /> */}
+      <BackToTop />
+      {/* <SmoothScroll /> */}
       <NavBar />
 
       <main>
@@ -59,12 +62,12 @@ function App() {
             <Route path="/about" element={<PageTransition><About /></PageTransition>} />
             <Route path="/products" element={<PageTransition><Products /></PageTransition>} />
             <Route path="/solution" element={<PageTransition><Solution /></PageTransition>} />
-            <Route path="/resources" element={<PageTransition><Resources /></PageTransition>} />
             <Route path="/contact" element={<PageTransition><Contact /></PageTransition>} />
             <Route path="/careers" element={<PageTransition><Careers /></PageTransition>} />
           </Routes>
         </AnimatePresence>
       </main>
+
       {/* <ShowArrpw /> */}
     </>
   );

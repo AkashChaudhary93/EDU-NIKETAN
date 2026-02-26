@@ -37,7 +37,7 @@ export default function Statement() {
 
               <p className="text-gray-600 text-lg leading-relaxed font-medium">
                 To rebuild trust in online examinations and deliver top-tier, institute-grade course content
-                through a secure, transparent, and affordable platform. We enable every institution to conduct
+                through secure, transparent, and affordable infrastructure. We enable every institution to conduct
                 fair, credible, and high-quality digital assessments while preparing the next generation to
                 move from passive learning to active coding and innovation.
               </p>

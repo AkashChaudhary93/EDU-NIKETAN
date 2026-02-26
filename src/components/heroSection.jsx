@@ -1,9 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform, useScroll } from 'framer-motion';
 import { Shield, Zap, Users, ArrowRight, Play, Lock, Database, Code, Globe } from 'lucide-react';
-import TrustIndicator from './TrustIndicator';
 import Magnetic from './Magnetic';
 import ReactiveIcon from './ReactiveIcon';
+import { TextReveal } from './TextReveal';
+import LivingBackground from './LivingBackground';
+import FloatingElement from './FloatingElement';
 
 export default function HeroSection() {
   //   const mouseX = useMotionValue(0);
@@ -52,6 +54,17 @@ export default function HeroSection() {
       {/* Background with Overlay */}
       <div className="absolute inset-0 z-0 bg-blue-900/10 pointer-events-none" />
 
+      {/* Living Organic Background */}
+      <LivingBackground className="z-[1] opacity-50" />
+
+      {/* Animated Grid Background */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 bg-grid-white opacity-20 animate-grid-flow"
+          style={{ transformOrigin: 'top', perspective: '1000px', transform: 'rotateX(60deg) scale(2)' }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a1a2f] via-[#0a1a2f]/80 to-transparent" />
+      </div>
+
       <div className="relative z-10 w-full max-w-[1280px] mx-auto px-6 lg:px-12 py-20 lg:py-32">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
 
@@ -72,16 +85,28 @@ export default function HeroSection() {
 
             <motion.h1
               variants={itemVariants}
-              className="text-3xl md:text-6xl lg:text-7xl font-bold leading-[1.2] lg:leading-[1.1] tracking-tight mb-4 text-balance"
+              className="text-3xl md:text-6xl lg:text-7xl font-bold leading-[1.2] lg:leading-[1.1] tracking-tight mb-4 text-balance overflow-hidden"
             >
-              Enterprise-Grade <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400 animate-gradient-x">Security</span> for Digital Exams
+              <TextReveal>Custom</TextReveal>
+              <span className="inline-block overflow-hidden align-bottom px-2">
+                <motion.span
+                  initial={{ y: "100%" }}
+                  whileInView={{ y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400 animate-gradient-x"
+                >
+                  EdTech
+                </motion.span>
+              </span>
+              <TextReveal delay={0.2}>Solution</TextReveal>
             </motion.h1>
 
             <motion.p
               variants={itemVariants}
               className="text-base md:text-xl text-gray-400 max-w-2xl mx-auto lg:mx-0 mb-6 leading-relaxed font-medium opacity-90 text-pretty"
             >
-              The most trusted platform for high-stakes examinations. Scalable, secure, and fully compliant with national safety standards.
+              EduNiketan provides elite digital infrastructure and comprehensive services like EduCode™ for secure, high-stakes institutional examinations.
             </motion.p>
 
             <motion.div
@@ -92,7 +117,7 @@ export default function HeroSection() {
                 <button className="group relative w-full sm:w-auto h-[60px] px-8 bg-blue-600 rounded-xl font-bold text-white flex items-center justify-center gap-2 overflow-hidden transition-all duration-300 hover:bg-blue-700 hover:scale-105 shadow-xl shadow-blue-500/25">
                   <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <span className="relative flex items-center gap-2">
-                    Schedule Demo
+                    Schedule Meeting
                     <ReactiveIcon icon={ArrowRight} size={20} className="group-hover:translate-x-1 transition-transform" />
                   </span>
                 </button>
@@ -101,29 +126,12 @@ export default function HeroSection() {
               <Magnetic>
                 <button className="w-full sm:w-auto h-[60px] px-8 bg-white/10 border border-white/20 rounded-xl font-bold text-white flex items-center justify-center gap-2 transition-all duration-300 hover:bg-white/20 hover:border-white/40 hover:shadow-lg hover:shadow-white/5">
                   <ReactiveIcon icon={Play} size={20} />
-                  <span>View Platform</span>
+                  <span>Contact Us</span>
                 </button>
               </Magnetic>
             </motion.div>
 
-            <motion.div
-              variants={itemVariants}
-              className="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm font-semibold text-gray-400 mb-10"
-            >
-              <div className="flex items-center gap-4 bg-white/5 pr-6 pl-2.5 rounded-full border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all duration-300 hover:scale-105 hover:border-blue-500/50 hover:shadow-[0_0_20px_rgba(59,130,246,0.2)] group cursor-default h-12">
-                <div className="w-8 h-8 bg-blue-500/20 rounded-full flex items-center justify-center shrink-0">
-                  <ReactiveIcon icon={Users} size={18} color="rgb(96 165 250)" />
-                </div>
-                <span className="text-gray-300 group-hover:text-white transition-colors leading-none mb-[1px]">20,000+ Concurrent Users</span>
-              </div>
 
-              <div className="flex items-center gap-4 bg-white/5 pr-6 pl-2.5 rounded-full border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all duration-300 hover:scale-105 hover:border-yellow-500/50 hover:shadow-[0_0_20px_rgba(234,179,8,0.2)] group cursor-default h-12">
-                <div className="w-8 h-8 bg-yellow-500/20 rounded-full flex items-center justify-center shrink-0">
-                  <ReactiveIcon icon={Zap} size={18} color="rgb(234 179 8)" />
-                </div>
-                <span className="text-gray-300 group-hover:text-white transition-colors leading-none mb-[1px]">99.9% Uptime Guarantee</span>
-              </div>
-            </motion.div>
           </motion.div>
 
           {/* Image/Mockup Right */}
@@ -167,7 +175,6 @@ export default function HeroSection() {
         <div className="w-[1px] h-12 bg-gradient-to-b from-blue-500 to-transparent" />
       </div>
 
-      <TrustIndicator />
     </section>
   );
 }

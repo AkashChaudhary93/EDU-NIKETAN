@@ -27,8 +27,6 @@ export default function CommandPalette() {
     const commands = [
         { title: "Home", icon: <Home className="w-4 h-4" />, path: "/", type: "Page" },
         { title: "Our Products", icon: <Box className="w-4 h-4" />, path: "/products", type: "Page" },
-        { title: "Solutions", icon: <Layers className="w-4 h-4" />, path: "/solution", type: "Page" },
-        { title: "Resources & Docs", icon: <FileText className="w-4 h-4" />, path: "/resources", type: "Page" },
         { title: "Careers", icon: <Briefcase className="w-4 h-4" />, path: "/careers", type: "Page" },
         { title: "Contact Sales", icon: <Phone className="w-4 h-4" />, path: "/contact", type: "Page" },
     ];

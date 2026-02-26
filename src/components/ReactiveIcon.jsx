@@ -1,7 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-export default function ReactiveIcon({ icon: Icon, className = "", size = 24, color = "currentColor" }) {
+export default function ReactiveIcon({ icon: Icon, className = "", size = 24, color = "currentColor", glowColor = null }) {
+    const glowClass = glowColor ? `icon-glow-${glowColor}` : "";
+
     return (
         <motion.div
             className={`relative flex items-center justify-center ${className}`}
@@ -9,6 +11,7 @@ export default function ReactiveIcon({ icon: Icon, className = "", size = 24, co
             initial="initial"
         >
             <motion.div
+                className={glowClass}
                 variants={{
                     initial: { scale: 1, rotate: 0 },
                     hover: {
@@ -18,7 +21,7 @@ export default function ReactiveIcon({ icon: Icon, className = "", size = 24, co
                     }
                 }}
             >
-                <Icon size={size} color={color} />
+                <Icon size={size} color={glowColor ? undefined : color} />
             </motion.div>
         </motion.div>
     );

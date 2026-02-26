@@ -14,9 +14,12 @@ import {
 } from 'lucide-react';
 import NavBar from "../components/navBar";
 import Footer from "../components/footer";
+
 import SpotlightCard from "../components/SpotlightCard";
 import StaggerReveal from "../components/StaggerReveal";
 import AnimateNumber from "../components/AnimateNumber";
+import ParallaxImage from "../components/ParallaxImage";
+import LivingBackground from "../components/LivingBackground";
 
 const leaders = [
     {
@@ -46,13 +49,33 @@ const leaders = [
 ];
 
 const visions = [
-    { value: 0, target: 0, suffix: "", title: "Security Breaches", desc: "India's trusted examination platform with zero security breaches.", icon: <ShieldCheck className="w-8 h-8" /> },
+    { value: 0, target: 0, suffix: "", title: "Security Breaches", desc: "India's trusted examination infrastructure with zero security breaches.", icon: <ShieldCheck className="w-8 h-8" /> },
     { value: 0, target: 500, suffix: "+", title: "Students Coding", desc: "Grade 6 to Higher Ed students building on EduNiketan.", icon: <Cpu className="w-8 h-8" /> },
-    { value: 0, target: 10, suffix: "M+", title: "Deployments", desc: "Institutions deploying EduNiketan platforms across India.", icon: <Globe2 className="w-8 h-8" /> },
     { value: 0, target: 100, suffix: "%", title: "Digital Access", desc: "Bridging the urban-rural divide through digital learning.", icon: <Target className="w-8 h-8" /> }
 ];
 
 export default function About() {
+    const [departments, setDepartments] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchDepartments = async () => {
+            try {
+                const response = await fetch('/api/departments');
+                if (response.ok) {
+                    const data = await response.json();
+                    setDepartments(data);
+                }
+            } catch (error) {
+                console.error("Error fetching departments:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchDepartments();
+    }, []);
+
     return (
         <div className="bg-transparent">
 
@@ -69,27 +92,32 @@ export default function About() {
                             Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-emerald-400 animate-gradient-x">Story</span>.
                         </h1>
                         <p className="text-xl md:text-2xl text-gray-400 font-medium leading-relaxed max-w-3xl text-pretty">
-                            Founded in 2024, EduNiketan Private Limited is dedicated to restoring
-                            trust in the Indian education system through world-class security
-                            and scalable digital infrastructure.
+                            Founded in 2025, EduNiketan Private Limited is the premier provider of elite
+                            digital infrastructure and secure educational services like EduCode™,
+                            dedicated to restoring trust in the Indian education system.
                         </p>
                     </motion.div>
                 </div>
             </section>
 
+
+
             {/* Overview Section */}
-            <section className="py-24 bg-white">
-                <div className="max-w-[1280px] mx-auto px-6">
+            <section className="py-24 bg-white relative overflow-hidden">
+                <LivingBackground />
+                <div className="max-w-[1280px] mx-auto px-6 relative z-10">
                     <div className="flex flex-col lg:flex-row items-center gap-16">
                         <div className="w-full lg:w-3/5 space-y-12">
                             <div>
                                 <h2 className="text-4xl lg:text-5xl font-black text-[#0a1a2f] mb-6 tracking-tight text-balance uppercase">Enterprise Infrastructure for Modern India</h2>
                                 <p className="text-xl text-gray-600 font-medium leading-relaxed text-pretty">
-                                    We develop enterprise software for secure digital examinations and learning infrastructure.
-                                    Registered under the Companies Act 2013, our platforms serve elite universities and schools across the nation.
+                                    We provide elite enterprise infrastructure and comprehensive digital services
+                                    for modern education. Registered under the Companies Act 2013, our
+                                    infrastructure and services including EduCode™ serve elite universities
+                                    across the nation.
                                 </p>
                             </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-8 border-t border-white/5">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-8 border-t border-black/5">
                                 <div className="flex gap-4">
                                     <div className="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center text-white shrink-0">
                                         <Gem className="w-6 h-6" />
@@ -111,15 +139,11 @@ export default function About() {
                             </div>
                         </div>
                         <div className="w-full lg:w-2/5">
-                            <div className="relative group hover:scale-[1.02] transition-transform duration-700">
-                                <div className="absolute -inset-4 bg-blue-500/10 rounded-[3rem] blur-xl group-hover:bg-blue-500/20 transition-all duration-700" />
-                                <img
-                                    src="/images/eduAbout1.jpg"
-                                    alt="Infrastructure"
-                                    className="relative w-full h-auto rounded-[3rem] shadow-2xl border border-white/10 object-cover aspect-[4/3] grayscale group-hover:grayscale-0 transition-all duration-1000"
-                                    onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1000"; }}
-                                />
-                            </div>
+                            <ParallaxImage
+                                src="/images/eduAbout1.jpg"
+                                alt="Infrastructure"
+                                className="w-full h-[500px] rounded-[3rem] shadow-2xl border border-black/5"
+                            />
                         </div>
                     </div>
                 </div>
@@ -159,7 +183,7 @@ export default function About() {
                 <div className="max-w-[1280px] mx-auto px-6">
                     <div className="text-center mb-20">
                         <h2 className="text-4xl md:text-5xl font-black text-[#0a1a2f] mb-6 tracking-tight text-balance uppercase">Executive Leadership</h2>
-                        <p className="text-lg text-gray-500 font-black uppercase tracking-widest max-w-2xl mx-auto">The visionaries and architects building India's most secure education platform.</p>
+                        <p className="text-lg text-gray-500 font-black uppercase tracking-widest max-w-2xl mx-auto">The visionaries and architects building India's most secure education infrastructure.</p>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
                         {leaders.map((leader, i) => (
@@ -220,7 +244,38 @@ export default function About() {
                 </div>
             </section>
 
+            {/* Organization Structure Section */}
+            {departments.length > 0 && (
+                <section className="py-24 bg-white border-t border-gray-100">
+                    <div className="max-w-[1280px] mx-auto px-6">
+                        <div className="text-center mb-20">
+                            <h2 className="text-4xl md:text-5xl font-black text-[#0a1a2f] mb-6 tracking-tight text-balance uppercase">Our Organization</h2>
+                            <p className="text-lg text-gray-500 font-black uppercase tracking-widest max-w-2xl mx-auto">Structured for excellence across all academic domains.</p>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            {departments.map((dept) => (
+                                <motion.div
+                                    key={dept.did}
+                                    whileHover={{ y: -5 }}
+                                >
+                                    <SpotlightCard dark={false} className="h-full !p-8 transition-all duration-500 group shadow-lg shadow-blue-500/5">
+                                        <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white mb-6 group-hover:scale-110 transition-transform">
+                                            <Building2 className="w-6 h-6" />
+                                        </div>
+                                        <h4 className="text-2xl font-black text-[#0a1a2f] mb-2 uppercase tracking-tight">{dept.dname}</h4>
+                                        <p className="text-blue-600 text-[10px] font-black uppercase tracking-[0.2em] mb-4">Code: {dept.dcode}</p>
+                                        <p className="text-sm font-medium text-gray-500 leading-relaxed uppercase tracking-widest">
+                                            Empowering our educational infrastructure with specialized {dept.dname} solutions.
+                                        </p>
+                                    </SpotlightCard>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            )}
+
             <Footer />
-        </div>
+        </div >
     );
 }

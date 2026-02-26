@@ -4,6 +4,7 @@ import { Menu, X, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent, useMotionValue, useTransform } from 'framer-motion';
 
 import Magnetic from './Magnetic';
+import ThemeToggle from './ThemeToggle';
 
 function NavBar() {
   const [open, setOpen] = useState(false);
@@ -36,8 +37,6 @@ function NavBar() {
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
     { name: 'Products', path: '/products' },
-    { name: 'Solution', path: '/solution' },
-    { name: 'Resources', path: '/resources' },
     { name: 'Contact', path: '/contact' },
     { name: 'Careers', path: '/careers' },
   ];
@@ -66,7 +65,7 @@ function NavBar() {
           }}
           className={`w-full pointer-events-auto transition-all duration-500 rounded-full border relative overflow-hidden
             ${scrolled
-              ? 'bg-[#0a1a2f] border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] py-2'
+              ? 'bg-[#0a1a2f]/40 dark:bg-[#0a1a2f]/40 light:bg-white/80 backdrop-blur-xl border-white/10 dark:border-white/10 light:border-gray-200 shadow-[0_20px_50px_rgba(0,0,0,0.5)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] light:shadow-[0_20px_50px_rgba(0,0,0,0.1)] py-2'
               : 'bg-transparent border-transparent py-5'
             }`}
         >
@@ -100,8 +99,8 @@ function NavBar() {
                       style={{ imageRendering: 'high-quality' }}
                     />
                   </div>
-                  <span className="text-lg md:text-xl font-black text-white tracking-[0.1em] group-hover:tracking-[0.15em] transition-all duration-500 whitespace-nowrap">
-                    EDUNIKETAN
+                  <span className="text-lg md:text-xl font-black text-white tracking-[0.05em] group-hover:tracking-[0.1em] transition-all duration-500 whitespace-nowrap">
+                    EduNiketan
                   </span>
                 </NavLink>
               </Magnetic>
@@ -150,12 +149,13 @@ function NavBar() {
 
             {/* CTA Section - Right Aligned */}
             <div className="flex-1 flex justify-end items-center gap-4 min-w-max">
-              <div className="hidden md:flex items-center flex-shrink-0">
+              <div className="hidden md:flex items-center gap-4 flex-shrink-0">
+                <ThemeToggle />
                 <Magnetic>
                   <button className={`group relative bg-blue-600 rounded-full text-white text-[10px] font-black uppercase tracking-widest shadow-2xl shadow-blue-500/40 hover:bg-blue-700 hover:scale-105 active:scale-95 transition-all duration-500 overflow-hidden whitespace-nowrap ${scrolled ? 'px-5 py-2' : 'px-6 py-2.5'}`}>
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                     <span className="relative flex items-center gap-2">
-                      Schedule Demo
+                      Schedule Meeting
                       <motion.div
                         animate={{ x: [0, 4, 0] }}
                         transition={{ duration: 1.5, repeat: Infinity }}
@@ -256,7 +256,7 @@ function NavBar() {
                 className="pt-8"
               >
                 <button className="w-full py-6 bg-white text-blue-600 rounded-3xl font-black text-xl uppercase tracking-widest shadow-2xl active:scale-95 transition-all">
-                  Get Started
+                  Schedule Meeting
                 </button>
               </motion.div>
             </motion.div>

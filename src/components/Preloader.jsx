@@ -47,9 +47,9 @@ const Preloader = memo(function Preloader() {
                         initial={{ y: 50, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
                         transition={{ duration: 0.8, delay: 0.3 }}
-                        className="text-3xl md:text-5xl font-black text-white tracking-[0.2em] md:tracking-[0.4em] bg-clip-text text-transparent bg-gradient-to-b from-white to-white/40"
+                        className="text-3xl md:text-5xl font-black text-white tracking-[0.15em] md:tracking-[0.3em] bg-clip-text text-transparent bg-gradient-to-b from-white to-white/40"
                     >
-                        EDUNIKETAN
+                        EduNiketan
                     </motion.h1>
                 </div>
 
